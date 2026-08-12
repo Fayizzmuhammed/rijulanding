@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joint Genesis™ — Move Again, Smile Again</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+  :root{
+    --teal-deep:#0F5C56;
+    --teal-ink:#0B4440;
+    --cream:#FBF8F3;
+    --gold:#C9A15A;
+    --gold-soft:#E4D3AC;
+    --ink:#2B2B28;
+    --ink-soft:#5B5A54;
+    --sage:#E8EDE7;
+    --line:#DCD6C8;
+    --white:#FFFFFF;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Source Sans 3', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{ font-family:'Fraunces', serif; }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 24px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{ background:var(--teal-deep); color:var(--cream); font-size:13px; letter-spacing:.03em; text-align:center; padding:9px 16px; }
+  .topbar strong{ color:var(--gold-soft); }
+
+  header.site{
+    background:var(--white); border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:40;
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1100px; margin:0 auto; }
+  .brand{ font-family:'Fraunces', serif; font-weight:700; font-size:20px; letter-spacing:.01em; color:var(--teal-ink); }
+  .brand span{ color:var(--gold); font-style:italic; font-weight:500; }
+  .nav-cta{
+    background:var(--teal-deep); color:#fff; padding:11px 22px; border-radius:999px;
+    font-weight:600; font-size:14px; letter-spacing:.02em; white-space:nowrap;
+    transition:background .2s ease, transform .2s ease;
+    display:inline-block;
+  }
+  .nav-cta:hover{ background:var(--teal-ink); transform:translateY(-1px); }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding:64px 0 56px; position:relative; overflow:hidden; }
+  .hero .wrap{ display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--teal-deep);
+    background:var(--sage); padding:7px 14px; border-radius:999px; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:''; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  h1.hero-head{
+    font-size:44px; line-height:1.12; font-weight:600; color:var(--ink); margin-bottom:20px;
+    letter-spacing:-.01em;
+  }
+  h1.hero-head em{ font-style:italic; color:var(--teal-deep); font-weight:500; }
+  .hero-sub{ font-size:18px; color:var(--ink-soft); max-width:46ch; margin-bottom:30px; }
+  .hero-ctas{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--teal-deep); color:#fff; padding:16px 32px; border-radius:8px;
+    font-weight:700; font-size:16px; letter-spacing:.01em; display:inline-block;
+    box-shadow:0 10px 24px -8px rgba(15,92,86,.5);
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -8px rgba(15,92,86,.6); background:var(--teal-ink); }
+  .btn-primary .sub{ display:block; font-size:11px; font-weight:500; opacity:.85; letter-spacing:.04em; text-transform:uppercase; margin-top:2px;}
+  .hero-note{ font-size:13px; color:var(--ink-soft); display:flex; align-items:center; gap:6px;}
+  .hero-note svg{ flex-shrink:0; }
+
+  .hero-art{ position:relative; }
+  .hero-art .ring{
+    position:absolute; inset:-6%; border-radius:50%;
+    background: radial-gradient(circle at 32% 30%, var(--gold-soft) 0%, transparent 60%);
+    opacity:.55; z-index:0;
+  }
+  .hero-art img{ position:relative; z-index:1; border-radius:16px; }
+  .hero-visual{ position:relative; z-index:1; }
+  .arc-badge{
+    position:absolute; bottom:-18px; left:-18px; z-index:2;
+    background:var(--white); border:1px solid var(--line); border-radius:14px;
+    padding:14px 18px; box-shadow:0 16px 32px -12px rgba(43,43,40,.22);
+    display:flex; align-items:center; gap:12px; max-width:230px;
+  }
+  .arc-badge svg{ flex-shrink:0; }
+  .arc-badge .t1{ font-weight:700; font-size:13px; color:var(--ink); }
+  .arc-badge .t2{ font-size:12px; color:var(--ink-soft); }
+
+  /* ---------- As featured ---------- */
+  .featured{ padding:34px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--white); }
+  .featured .wrap{ display:flex; align-items:center; justify-content:center; gap:48px; flex-wrap:wrap; }
+  .featured .label{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; margin-right:12px;}
+  .featured .logos{ display:flex; align-items:center; gap:44px; flex-wrap:wrap; opacity:.62; font-weight:700; font-size:18px; color:var(--ink); letter-spacing:.01em;}
+
+  /* ---------- Section shell ---------- */
+  section{ padding:88px 0; }
+  .section-head{ max-width:640px; margin:0 auto 48px; text-align:center; }
+  .section-head .eyebrow{ margin-bottom:16px; }
+  .section-head h2{ font-size:34px; font-weight:600; line-height:1.2; color:var(--ink); }
+  .section-head p{ font-size:16px; color:var(--ink-soft); margin-top:14px; }
+
+  /* ---------- Agitate ---------- */
+  .agitate{ background:var(--teal-ink); color:var(--cream); }
+  .agitate .section-head h2{ color:#fff; }
+  .agitate .section-head p{ color:#CFE0DD; }
+  .ag-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; max-width:940px; margin:0 auto; }
+  .ag-card{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:28px 24px; }
+  .ag-card .num{ font-family:'Fraunces',serif; font-size:32px; color:var(--gold-soft); margin-bottom:12px; font-weight:600;}
+  .ag-card h3{ font-size:17px; font-weight:600; margin-bottom:8px; }
+  .ag-card p{ font-size:14.5px; color:#C9DAD7; }
+
+  /* ---------- Product / benefits ---------- */
+  .product{ background:var(--white); }
+  .product-grid{ display:grid; grid-template-columns:.85fr 1.15fr; gap:64px; align-items:center; }
+  .product-art{ position:relative; }
+  .product-art img{ border-radius:18px; }
+  .product-art .arc-motif{ position:absolute; top:-30px; right:-30px; z-index:-1; opacity:.5; }
+  .benefit-list{ list-style:none; display:flex; flex-direction:column; gap:20px; margin-top:8px; }
+  .benefit-list li{ display:flex; gap:16px; align-items:flex-start; }
+  .b-icon{
+    width:38px; height:38px; border-radius:10px; background:var(--sage); color:var(--teal-deep);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;
+  }
+  .benefit-list h4{ font-size:16.5px; font-weight:700; margin-bottom:3px; }
+  .benefit-list p{ font-size:14.5px; color:var(--ink-soft); }
+
+  /* ---------- How it works ---------- */
+  .how{ background:var(--sage); }
+  .how-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; max-width:960px; margin:0 auto; }
+  .how-card{ background:var(--white); border-radius:16px; padding:32px 26px; text-align:center; border:1px solid var(--line); }
+  .how-arc{ margin:0 auto 18px; }
+  .how-card h3{ font-size:18px; font-weight:600; margin-bottom:8px; }
+  .how-card p{ font-size:14.5px; color:var(--ink-soft); }
+
+  /* ---------- Doctor quote ---------- */
+  .doctor{ background:var(--white); }
+  .doctor .wrap{ display:grid; grid-template-columns:.4fr .6fr; gap:48px; align-items:center; max-width:940px; }
+  .doctor img{ border-radius:16px; }
+  .doctor blockquote{ font-family:'Fraunces', serif; font-size:23px; font-weight:500; line-height:1.42; color:var(--ink); font-style:italic; }
+  .doctor cite{ display:block; font-style:normal; margin-top:20px; font-size:14.5px; color:var(--ink-soft); font-weight:600; }
+  .doctor cite span{ display:block; font-weight:400; color:var(--ink-soft); font-size:13.5px; }
+
+  /* ---------- Offer / CTA block ---------- */
+  .offer{ background:var(--teal-deep); color:#fff; text-align:center; }
+  .offer h2{ font-size:32px; font-weight:600; margin-bottom:14px; }
+  .offer p.lead{ color:#CFE0DD; max-width:520px; margin:0 auto 34px; font-size:16px; }
+  .offer .btn-primary{ background:var(--gold); box-shadow:0 12px 26px -8px rgba(201,161,90,.55); color:var(--teal-ink); font-size:17px; }
+  .offer .btn-primary:hover{ background:#dcb56d; }
+  .offer .badges{ display:flex; justify-content:center; gap:28px; margin-top:34px; flex-wrap:wrap; font-size:13px; color:#CFE0DD; }
+  .offer .badges span{ display:flex; align-items:center; gap:7px; }
+
+  /* ---------- FAQ ---------- */
+  .faq{ background:var(--cream); }
+  .faq-list{ max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:2px; }
+  details{ background:var(--white); border:1px solid var(--line); border-radius:12px; padding:4px 22px; }
+  details + details{ margin-top:12px; }
+  summary{ cursor:pointer; padding:18px 0; font-weight:700; font-size:16px; display:flex; justify-content:space-between; align-items:center; list-style:none; }
+  summary::-webkit-details-marker{ display:none; }
+  summary::after{ content:'+'; font-size:22px; color:var(--teal-deep); font-weight:400; transition:transform .2s ease; margin-left:16px; }
+  details[open] summary::after{ transform:rotate(45deg); }
+  details p{ padding-bottom:20px; color:var(--ink-soft); font-size:14.5px; max-width:64ch; }
+
+  /* ---------- Final CTA ---------- */
+  .final{ background:var(--white); text-align:center; padding:96px 0; }
+  .final h2{ font-size:36px; font-weight:600; max-width:560px; margin:0 auto 16px; }
+  .final p{ color:var(--ink-soft); max-width:480px; margin:0 auto 34px; font-size:16px; }
+
+  footer{ background:var(--teal-ink); color:#AFC7C3; padding:40px 0; font-size:12.5px; text-align:center; }
+  footer .wrap{ display:flex; flex-direction:column; gap:10px; align-items:center; }
+  footer a{ text-decoration:underline; text-underline-offset:2px; }
+  footer .disc{ max-width:680px; opacity:.85; line-height:1.6; }
+
+  @media (max-width: 860px){
+    .hero .wrap, .product-grid, .doctor .wrap{ grid-template-columns:1fr; }
+    .hero{ padding-top:36px; }
+    .hero-art{ order:-1; }
+    h1.hero-head{ font-size:32px; }
+    .section-head h2{ font-size:27px; }
+    .ag-grid, .how-grid{ grid-template-columns:1fr; }
+    .featured .logos{ gap:26px; }
+    .nav-cta{ padding:9px 16px; font-size:13px; }
+    section{ padding:60px 0; }
+    .arc-badge{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">🕒 <strong>Limited-Time Offer</strong> — Save up to 42% on Joint Genesis™ today, while supplies last.</div>
+
+<header class="site">
+  <div class="nav">
+    <div class="brand">BIO<span>Dynamix</span></div>
+    <a class="nav-cta" href="https://9fdbfmm54eoojfdiy9vek5vx4i.hop.clickbank.net" target="_blank" rel="noopener">Check Availability →</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">Doctor-Formulated · 30-Day Supply</div>
+      <h1 class="hero-head">Stiff joints don't mean<br><em>slower mornings</em> forever.</h1>
+      <p class="hero-sub">Joint Genesis™ is a daily formula built around a rare Himalayan compound shown to support the fluid that keeps knees, hips, and hands moving comfortably — so you can get back to the things stiffness has been quietly taking away.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="https://9fdbfmm54eoojfdiy9vek5vx4i.hop.clickbank.net" target="_blank" rel="noopener">
+          See Today's Price
+          <span class="sub">90-Day Money-Back Guarantee</span>
+        </a>
+        <div class="hero-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#0F5C56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9.5" stroke="#0F5C56" stroke-width="1.6"/></svg>
+          Made in a GMP-certified facility
+        </div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="ring"></div>
+      <div class="hero-visual">
+        <svg width="100%" viewBox="0 0 460 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="460" height="480" rx="20" fill="#FFFFFF"/>
+          <rect x="0.5" y="0.5" width="459" height="479" rx="19.5" stroke="#DCD6C8"/>
+          <!-- large background arc motif -->
+          <circle cx="230" cy="240" r="160" stroke="#E4D3AC" stroke-width="14" opacity="0.5"/>
+          <path d="M230 80a160 160 0 0 1 113 273" stroke="#C9A15A" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+          <!-- bottle silhouette -->
+          <g>
+            <rect x="178" y="150" width="104" height="190" rx="14" fill="#0F5C56"/>
+            <rect x="178" y="150" width="104" height="42" rx="10" fill="#0B4440"/>
+            <rect x="188" y="118" width="84" height="40" rx="8" fill="#F3EEE2"/>
+            <rect x="196" y="106" width="68" height="20" rx="6" fill="#DCD6C8"/>
+            <rect x="192" y="210" width="76" height="98" rx="6" fill="#FBF8F3"/>
+            <text x="230" y="235" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="15" fill="#0B4440">BIO</text>
+            <text x="230" y="235" dx="18" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="15" fill="#C9A15A">DYNAMIX</text>
+            <text x="230" y="260" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="13" fill="#5B5A54">Joint Genesis</text>
+            <rect x="206" y="278" width="48" height="1" fill="#DCD6C8"/>
+            <text x="230" y="296" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9" letter-spacing="1" fill="#8A8A82">30 CAPSULES</text>
+          </g>
+        </svg>
+      </div>
+      <div class="arc-badge">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="14" stroke="#E4D3AC" stroke-width="3"/><path d="M17 3a14 14 0 0 1 9.9 23.9" stroke="#C9A15A" stroke-width="3" stroke-linecap="round"/></svg>
+        <div><div class="t1">Full Range of Motion</div><div class="t2">Reported by users in as little as 30 days</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="featured">
+  <div class="wrap">
+    <span class="label">As Seen On</span>
+    <div class="logos">
+      <span>yahoo!</span><span>AP</span><span>Apple News</span><span>MarketWatch</span>
+    </div>
+  </div>
+</div>
+
+<section class="agitate">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="background:rgba(255,255,255,.1); color:var(--gold-soft);">The Real Cost of "Just Getting Older"</div>
+      <h2>It's not the pain. It's what you stop doing.</h2>
+      <p>Skipped walks. Declined invitations. Stairs you plan around instead of taking. Small avoidances add up to a smaller life — and most people don't realize how much until they get some mobility back.</p>
+    </div>
+    <div class="ag-grid">
+      <div class="ag-card">
+        <div class="num">01</div>
+        <h3>The morning stiffness</h3>
+        <p>Those first ten minutes out of bed, waiting for your joints to "warm up" before you can move normally.</p>
+      </div>
+      <div class="ag-card">
+        <div class="num">02</div>
+        <h3>The quiet avoidance</h3>
+        <p>Choosing the elevator, skipping the garden, sitting out the grandkids' game of catch — small trade-offs, every day.</p>
+      </div>
+      <div class="ag-card">
+        <div class="num">03</div>
+        <h3>The worry underneath</h3>
+        <p>Wondering if this is just what getting older feels like now, or if it's only going to get harder from here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="product">
+  <div class="wrap product-grid">
+    <div class="product-art">
+      <svg class="arc-motif" width="160" height="160" viewBox="0 0 160 160" fill="none"><circle cx="80" cy="80" r="64" stroke="#E4D3AC" stroke-width="10"/><path d="M80 16a64 64 0 0 1 45 109" stroke="#C9A15A" stroke-width="10" stroke-linecap="round"/></svg>
+      <svg width="100%" viewBox="0 0 420 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="420" height="460" rx="18" fill="#E8EDE7"/>
+        <circle cx="210" cy="230" r="150" stroke="#0F5C56" stroke-width="1" opacity="0.15"/>
+        <g>
+          <rect x="160" y="120" width="100" height="200" rx="14" fill="#FFFFFF"/>
+          <rect x="160" y="120" width="100" height="40" rx="10" fill="#0F5C56"/>
+          <rect x="170" y="90" width="80" height="38" rx="8" fill="#0B4440"/>
+          <rect x="176" y="178" width="68" height="120" rx="6" fill="#FBF8F3" stroke="#DCD6C8"/>
+          <text x="210" y="205" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="13" fill="#0B4440">BIODYNAMIX</text>
+          <text x="210" y="224" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="12" fill="#5B5A54">Move again, smile again</text>
+          <rect x="188" y="238" width="44" height="1" fill="#DCD6C8"/>
+          <text x="210" y="258" text-anchor="middle" font-family="Fraunces, serif" font-weight="600" font-size="15" fill="#0F5C56">Joint</text>
+          <text x="210" y="276" text-anchor="middle" font-family="Fraunces, serif" font-weight="600" font-size="15" fill="#0F5C56">Genesis</text>
+          <text x="210" y="292" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8" letter-spacing=".5" fill="#8A8A82">DOCTOR FORMULATED</text>
+        </g>
+        <path d="M210 60a170 170 0 0 1 120 290" stroke="#C9A15A" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="product-copy">
+      <div class="eyebrow">What Makes It Different</div>
+      <h2 class="serif" style="font-size:30px; font-weight:600; margin-bottom:18px; line-height:1.25;">Built around your joints' natural fluid — not just the cartilage.</h2>
+      <ul class="benefit-list">
+        <li>
+          <div class="b-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div><h4>Supports natural joint fluid</h4><p>Formulated to help nourish the fluid that cushions and lubricates your joints as you move.</p></div>
+        </li>
+        <li>
+          <div class="b-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h4>Eases everyday stiffness</h4><p>Many users report looser, more comfortable movement getting out of bed and after sitting.</p></div>
+        </li>
+        <li>
+          <div class="b-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 5.5 5.5 5.5 0 0121.5 12c-2.5 4.5-9.5 9-9.5 9z" stroke="currentColor" stroke-width="2"/></svg></div>
+          <div><h4>One capsule a day</h4><p>No powders, no mixing — a simple daily habit that fits into the routine you already have.</p></div>
+        </li>
+        <li>
+          <div class="b-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5L12 2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <div><h4>Doctor-formulated, third-party tested</h4><p>Developed with Dr. Mark Weis, M.D., and manufactured in a GMP-certified U.S. facility.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How It Works</div>
+      <h2>Three simple steps, taken daily</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <svg class="how-arc" width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="21" stroke="#E8EDE7" stroke-width="6"/><path d="M26 5a21 21 0 0 1 15 35.6" stroke="#0F5C56" stroke-width="6" stroke-linecap="round"/></svg>
+        <h3>Take one capsule</h3>
+        <p>With breakfast or your morning routine — no special prep required.</p>
+      </div>
+      <div class="how-card">
+        <svg class="how-arc" width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="21" stroke="#E8EDE7" stroke-width="6"/><path d="M26 5a21 21 0 0 1 20 27.3" stroke="#C9A15A" stroke-width="6" stroke-linecap="round"/></svg>
+        <h3>Let it build daily</h3>
+        <p>The formula is designed to support joint fluid consistently over time, day after day.</p>
+      </div>
+      <div class="how-card">
+        <svg class="how-arc" width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="21" stroke="#E8EDE7" stroke-width="6"/><path d="M26 5a21 21 0 1 1 -14.8 36" stroke="#0F5C56" stroke-width="6" stroke-linecap="round"/></svg>
+        <h3>Move more freely</h3>
+        <p>Many people report noticeably easier movement within the first 30 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doctor">
+  <div class="wrap">
+    <svg width="100%" viewBox="0 0 300 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="300" height="340" rx="16" fill="#0F5C56"/>
+      <circle cx="150" cy="130" r="58" fill="#FBF8F3"/>
+      <circle cx="150" cy="112" r="26" fill="#DCD6C8"/>
+      <path d="M96 200c0-30 24-46 54-46s54 16 54 46v20H96v-20z" fill="#FBF8F3"/>
+      <path d="M70 340c4-56 36-92 80-92s76 36 80 92H70z" fill="#FFFFFF"/>
+      <text x="150" y="270" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="15" fill="#F3EEE2">Dr. Mark Weis, M.D.</text>
+      <text x="150" y="292" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="10" letter-spacing=".5" fill="#CFE0DD">FORMULATOR, BIODYNAMIX</text>
+    </svg>
+    <div>
+      <blockquote>"I created Joint Genesis for patients who were told to just 'live with it.' You shouldn't have to choose between comfort and the life you want to keep living."</blockquote>
+      <cite>Dr. Mark Weis, M.D.<span>Formulator, BioDynamix Joint Genesis™</span></cite>
+    </div>
+  </div>
+</section>
+
+<section class="offer">
+  <div class="wrap">
+    <h2>Move again. Smile again.</h2>
+    <p class="lead">Joint Genesis™ is backed by a 90-day money-back guarantee — try it for a full season and see how your joints feel.</p>
+    <a class="btn-primary" href="https://9fdbfmm54eoojfdiy9vek5vx4i.hop.clickbank.net" target="_blank" rel="noopener">Claim Your Discount Now →</a>
+    <div class="badges">
+      <span>✓ 90-Day Guarantee</span>
+      <span>✓ GMP-Certified Facility</span>
+      <span>✓ Non-GMO Ingredients</span>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Questions</div>
+      <h2>Before you order</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>How long until I notice a difference?</summary>
+        <p>Most users report noticing initial changes within a few weeks of daily use, with fuller results building over 60–90 days as the formula supports your joints consistently over time.</p>
+      </details>
+      <details>
+        <summary>Is Joint Genesis safe to take with other supplements?</summary>
+        <p>Joint Genesis is formulated from natural ingredients and manufactured in a GMP-certified facility. As with any supplement, if you take medication or have a health condition, check with your doctor before starting.</p>
+      </details>
+      <details>
+        <summary>What if it doesn't work for me?</summary>
+        <p>Every order is covered by a 90-day money-back guarantee — if you're not satisfied, you can request a full refund within that window.</p>
+      </details>
+      <details>
+        <summary>How is this different from glucosamine or other joint pills?</summary>
+        <p>Rather than only targeting cartilage, Joint Genesis is built around supporting your joints' natural lubricating fluid, which is a different — and often overlooked — part of joint comfort and mobility.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="serif">Your joints don't have to hold you back.</h2>
+    <p>Join the thousands of U.S. seniors already moving, gardening, and playing with grandkids more comfortably.</p>
+    <a class="btn-primary" href="https://9fdbfmm54eoojfdiy9vek5vx4i.hop.clickbank.net" target="_blank" rel="noopener">Get Joint Genesis™ Today</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>BIO<strong style="color:#fff;">Dynamix</strong> — Joint Genesis™</div>
+    <div class="disc">This page contains an affiliate link. As an affiliate, we may earn a commission from qualifying purchases at no extra cost to you. Statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. Individual results may vary. Consult your physician before starting any new supplement.</div>
+    <div><a href="https://9fdbfmm54eoojfdiy9vek5vx4i.hop.clickbank.net" target="_blank" rel="noopener">Visit Official Site →</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
